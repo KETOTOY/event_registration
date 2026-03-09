@@ -1,0 +1,51 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}Login{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'res_login.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="resident-login-page">
+
+  <!-- Left: Image -->
+  <div class="login-image">
+    <img src="{% static 'images/hall.jpg' %}" alt="Barangay Hall"> 
+  </div>
+
+  <!-- Right: Form -->
+  <div class="login-right">
+
+    <!-- Login / Signup Toggle Buttons -->
+    <div class="toggle-btns">
+      <a href="{% url 'resident_login' %}" class="toggle-btn active">LOGIN</a>
+      <a href="#" class="toggle-btn">SIGNUP</a>
+    </div>
+
+    <h2>LOGIN</h2>
+
+    <form method="POST" action="">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <input type="text" name="username" placeholder="Username" required>
+      </div>
+
+      <div class="form-group">
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+
+      <div class="staff-link">
+        <a href="{% url 'admin-login' %}">Staff Login</a>
+      </div>
+
+      <button type="submit" class="login-btn">LOGIN</button>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

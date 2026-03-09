@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.login-page {
+  width: 100%;
+  height: 100vh;
+  background-image: url('https://scontent.fmnl9-2.fna.fbcdn.net/v/t39.30808-6/485997704_1067376455435124_8936757910773155797_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=dd6889&_nc_ohc=Tm_gEAzGB10Q7kNvwEP5W6Z&_nc_oc=AdkwTMEJZ3FDMiX1wJlB_9fWH4QuePff2aWmxLp7pIJD6TrhS2TOYClhh9bi0RO-XMM&_nc_zt=23&_nc_ht=scontent.fmnl9-2.fna&_nc_gid=jAsGfAcyknleVtgjO5eQMA&_nc_ss=8&oh=00_AfyqVWKPrQJXMtZ04t3D3wnqB9pS-oIt7ZkElqnoySW7qQ&oe=69B32DDC');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.login-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.login-box {
+  position: relative;
+  z-index: 1;
+  background: #c9a227;
+  color: white;
+  border-radius: 12px;
+  padding: 30px 36px 36px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.login-logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin-bottom: 14px;
+}
+
+.login-box h2 {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid white;
+  color: white;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  background: white;
+  color: #333;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.resident-link {
+  text-align: right;
+  margin-bottom: 16px;
+}
+
+.resident-link a {
+  color: white;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.resident-link a:hover {
+  text-decoration: underline;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: white;
+  color: #c9a227;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+
+.login-btn:hover {
+  background: #f0f0f0;
+}
+
+.back-link a {
+  color: white;
+  font-size: 0.88rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+}

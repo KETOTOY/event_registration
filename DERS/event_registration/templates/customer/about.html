@@ -1,0 +1,53 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}About Us{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-banner">
+  <div class="page-banner-overlay"></div>
+  <h1 class="page-banner-title">ABOUT US</h1>
+</div>
+
+<section class="about-section">
+  <div class="about-container">
+    <div class="about-top">
+      <div class="about-img-main">
+        <img src="https://scontent.fmnl9-2.fna.fbcdn.net/v/t39.30808-6/485997704_1067376455435124_8936757910773155797_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=dd6889&_nc_ohc=Tm_gEAzGB10Q7kNvwEP5W6Z&_nc_oc=AdkwTMEJZ3FDMiX1wJlB_9fWH4QuePff2aWmxLp7pIJD6TrhS2TOYClhh9bi0RO-XMM&_nc_zt=23&_nc_ht=scontent.fmnl9-2.fna&_nc_gid=jAsGfAcyknleVtgjO5eQMA&_nc_ss=8&oh=00_AfyqVWKPrQJXMtZ04t3D3wnqB9pS-oIt7ZkElqnoySW7qQ&oe=69B32DDC" alt="Barangay Hall">
+      </div>
+      <div class="about-text-box">
+        <h2>Barangay Dalipuga, Iligan City</h2>
+        <p>
+          Barangay Dalipuga is one of the barangays of Iligan City located in Lanao del Norte, 
+          Mindanao, Philippines. It is known for its vibrant community, dedicated local officials, 
+          and strong sense of bayanihan among its residents.
+        </p>
+        <p>
+          The barangay is committed to providing quality public service and fostering 
+          community development through various programs, events, and social services 
+          for all residents. Our mission is to uphold the welfare and well-being of every 
+          household in Barangay Dalipuga.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom: 3 Gallery Images -->
+    <div class="about-gallery">
+      <div class="gallery-img">
+        <img src="{% static 'images/m1.jpg' %}" alt="Barangay Hall 1">
+      </div>
+      <div class="gallery-img">
+        <img src="{% static 'images/m2.jpg' %}" alt="Barangay Hall 2">
+      </div>
+      <div class="gallery-img">
+        <img src="{% static 'images/m3.jpg' %}" alt="Barangay Hall 3">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

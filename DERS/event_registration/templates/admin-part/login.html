@@ -1,0 +1,53 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Login</title>
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+</head>
+
+<body>
+
+<div class="login-page">
+  <div class="login-box">
+
+    <img src="{% static 'images/22003685150-removebg-preview.png' %}" alt="Barangay Seal" class="login-logo">
+
+    <h2>STAFF LOGIN</h2>
+
+    <!-- Show error messages -->
+    {% if messages %}
+      {% for message in messages %}
+        <div class="error-msg">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <input type="text" name="username" placeholder="Username" required>
+      </div>
+
+      <div class="form-group">
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+
+      <div class="resident-link">
+        <a href="{% url 'resident_login' %}">Resident Login</a>
+      </div>
+
+      <button type="submit" class="login-btn">LOGIN</button>
+
+    </form>
+
+    <div class="back-link">
+      <a href="{% url 'main' %}">Back to Homepage</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block css %}
+{% endblock %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+{% block content %}
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-welcome">WELCOME TO</p>
+    <h1 class="hero-title">BARANGAY DALIPUGA</h1>
+    <p class="hero-sub">ILIGAN CITY</p>
+    <h2 class="hero-tagline">EVENTS REGISTRATION</h2>
+    <div class="hero-btns">
+      <a href="{% url 'event' %}" class="btn-gold">EVENTS</a>
+      <a href="#" class="btn-outline">REGISTER/LOGIN</a>
+    </div>
+  </div>
+</section>
+
+<section class="eservices">
+  <h2 class="eservices-title">E-SERVICES</h2>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <h3>Resident Registration</h3>
+      <p>View resident information.</p>
+    </div>
+
+    <div class="service-card">
+      <h3>Event Registration</h3>
+      <p>Register for barangay events.</p>
+    </div>
+
+    <div class="service-card">
+      <h3>Announcements</h3>
+      <p>View barangay announcements.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="visit-us">
+  <h2 class="visit-title">VISIT US</h2>
+  <div class="map-wrap">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d469.07815577660597!2d124.25831076356758!3d8.306048252773147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3255716965b3f165%3A0xd4ffee3ab6a6db1a!2s8745%2BC8V%2C%20Iligan%20City%2C%20Lanao%20del%20Norte!5e1!3m2!1sen!2sph!4v1772979160116!5m2!1sen!2sph" 
+        width="600" 
+        height="400" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <div class="address-box">
+    <p>📍 Address: Purok 11, Dalipuga, Iligan City, Lanao del Norte</p>
+    <p>🕐 Office Hours: Mon - Sat, 8:00 AM - 6:00 PM</p>
+  </div>
+</section>
+
+{% endblock %}

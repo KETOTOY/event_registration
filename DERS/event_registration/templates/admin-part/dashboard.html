@@ -1,0 +1,78 @@
+{% extends "admin-part/master2.html" %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'staff/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Dashboard</h2>
+
+<div class="stats-grid">
+
+  <div class="stat-card">
+    <p class="stat-label">TOTAL RESIDENTS</p>
+    <p class="stat-number">{{ total_residents }}</p>
+  </div>
+
+  <div class="stat-card">
+    <p class="stat-label">TOTAL EVENTS</p>
+    <p class="stat-number">{{ total_events }}</p>
+  </div>
+
+  <div class="stat-card">
+    <p class="stat-label">PENDING REGISTRATION</p>
+    <p class="stat-number">{{ pending_registrations }}</p>
+  </div>
+
+  <div class="stat-card">
+    <p class="stat-label">TOTAL ANNOUNCEMENTS</p>
+    <p class="stat-number">{{ total_announcements }}</p>
+  </div>
+
+  <div class="stat-card">
+    <p class="stat-label">TOTAL PAYMENTS</p>
+    <p class="stat-number">₱ {{ total_payments }}</p>
+  </div>
+
+  <div class="stat-card">
+    <p class="stat-label">ONGOING EVENTS</p>
+    <p class="stat-number">{{ ongoing_events }}</p>
+  </div>
+
+</div>
+
+<div class="table-section">
+  <h3 class="table-title">Recent Registrations</h3>
+  <table class="simple-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Resident</th>
+        <th>Event</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for reg in recent_registrations %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ reg.resident.firstname }} {{ reg.resident.lastname }}</td>
+        <td>{{ reg.event.title }}</td>
+        <td>{{ reg.registration_date|date:"M d, Y" }}</td>
+        <td>
+          <span class="status-badge status-{{ reg.status }}">{{ reg.status }}</span>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" style="text-align:center; color:#aaa;">No registrations yet.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

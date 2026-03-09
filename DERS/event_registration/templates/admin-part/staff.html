@@ -1,0 +1,219 @@
+{% extends "admin-part/master2.html" %}
+{% load static %}
+{% block title %}Staff{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'staff/staff.css' %}">
+{% endblock %}
+
+{% block content %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+<div style="margin-bottom: 14px;">
+  <button class="btn-add" onclick="openAddModal()">+ Add New Staff</button>
+</div>
+
+<div style="margin-bottom: 16px;">
+  <p style="font-size:0.9rem; margin-bottom:8px;">Filter by Position:</p>
+  <div class="filter-btns">
+    <button class="filter-btn active" onclick="filterTable('all', this)">All</button>
+    <button class="filter-btn" onclick="filterTable('Barangay Captain', this)">Barangay Captain</button>
+    <button class="filter-btn" onclick="filterTable('Barangay Kagawad', this)">Barangay Kagawad</button>
+    <button class="filter-btn" onclick="filterTable('SK Chairman', this)">SK Chairman</button>
+    <button class="filter-btn" onclick="filterTable('SK Kagawad', this)">SK Kagawad</button>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table class="staff-table" id="staffTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Full Name</th>
+        <th>Username</th>
+        <th>Contact</th>
+        <th>Email</th>
+        <th>Position</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for official in officials %}
+      <tr data-position="{{ official.position }}">
+        <td>{{ official.official_id }}</td>
+        <td>{{ official.firstname }} {{ official.lastname }}</td>
+        <td>{{ official.username }}</td>
+        <td>{{ official.contact_number }}</td>
+        <td>{{ official.email }}</td>
+        <td>{{ official.position }}</td>
+        <td class="actions">
+          <button class="btn-edit" onclick="openEditModal(
+            '{{ official.official_id }}',
+            '{{ official.firstname }}',
+            '{{ official.lastname }}',
+            '{{ official.username }}',
+            '{{ official.contact_number }}',
+            '{{ official.email }}',
+            '{{ official.position }}'
+          )">Edit</button>
+          <form method="POST" action="{% url 'staff_delete' official.official_id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn-delete" onclick="return confirm('Delete this staff?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7" style="text-align:center; color:#aaa; padding:20px;">No staff found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-overlay" id="addModal">
+  <div class="modal-box">
+    <h3>Add New Staff</h3>
+    <form method="POST" action="{% url 'staff_add' %}">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label>First Name:</label>
+        <input type="text" name="firstname" required>
+      </div>
+      <div class="form-group">
+        <label>Last Name:</label>
+        <input type="text" name="lastname" required>
+      </div>
+      <div class="form-group">
+        <label>Username:</label>
+        <input type="text" name="username" required>
+      </div>
+      <div class="form-group">
+        <label>Password:</label>
+        <input type="password" name="password" required>
+      </div>
+      <div class="form-group">
+        <label>Contact Number:</label>
+        <input type="text" name="contact_number">
+      </div>
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" name="email">
+      </div>
+      <div class="form-group">
+        <label>Position:</label>
+        <select name="position" required>
+          <option value="Barangay Captain">Barangay Captain</option>
+          <option value="Barangay Kagawad">Barangay Kagawad</option>
+          <option value="SK Chairman">SK Chairman</option>
+          <option value="SK Kagawad">SK Kagawad</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-submit">Add Staff</button>
+      <button type="button" class="btn-cancel" onclick="closeModal('addModal')">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <h3>Edit Staff</h3>
+    <form method="POST" action="{% url 'staff_edit' 0 %}" id="editForm">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label>First Name:</label>
+        <input type="text" name="firstname" id="edit_firstname" required>
+      </div>
+      <div class="form-group">
+        <label>Last Name:</label>
+        <input type="text" name="lastname" id="edit_lastname" required>
+      </div>
+      <div class="form-group">
+        <label>Username:</label>
+        <input type="text" name="username" id="edit_username" required>
+      </div>
+      <div class="form-group">
+        <label>Password:</label>
+        <input type="password" name="password" id="edit_password" placeholder="Leave blank to keep current">
+      </div>
+      <div class="form-group">
+        <label>Contact Number:</label>
+        <input type="text" name="contact_number" id="edit_contact">
+      </div>
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" name="email" id="edit_email">
+      </div>
+      <div class="form-group">
+        <label>Position:</label>
+        <select name="position" id="edit_position" required>
+          <option value="Barangay Captain">Barangay Captain</option>
+          <option value="Barangay Kagawad">Barangay Kagawad</option>
+          <option value="SK Chairman">SK Chairman</option>
+          <option value="SK Kagawad">SK Kagawad</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-submit">Update Staff</button>
+      <button type="button" class="btn-cancel" onclick="closeModal('editModal')">Cancel</button>
+    </form>
+  </div>
+</div>
+
+
+<script>
+  // Open Add Modal
+  function openAddModal() {
+    document.getElementById('addModal').style.display = 'flex';
+  }
+
+  // Open Edit Modal and fill data
+  function openEditModal(id, firstname, lastname, username, contact, email, position) {
+    document.getElementById('edit_firstname').value = firstname;
+    document.getElementById('edit_lastname').value  = lastname;
+    document.getElementById('edit_username').value  = username;
+    document.getElementById('edit_contact').value   = contact;
+    document.getElementById('edit_email').value     = email;
+    document.getElementById('edit_position').value  = position;
+
+    // Update form action URL with correct ID
+    document.getElementById('editForm').action = '/staff/edit/' + id + '/';
+
+    document.getElementById('editModal').style.display = 'flex';
+  }
+
+  // Close modal
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+
+  // Close modal when clicking outside
+  window.onclick = function(e) {
+    if (e.target.classList.contains('modal-overlay')) {
+      e.target.style.display = 'none';
+    }
+  }
+
+  // Filter table by position
+  function filterTable(position, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('#staffTable tbody tr').forEach(row => {
+      if (position === 'all' || row.dataset.position === position) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+{% endblock %}

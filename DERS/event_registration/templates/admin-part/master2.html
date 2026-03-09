@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin{% endblock %} - City of Iligan</title>
+  <link rel="stylesheet" href="{% static 'staff/style1.css' %}">
+  {% block css %}{% endblock %}
+</head>
+<body>
+  <div class="header">
+    <span class="toggle-btn" onclick="toggleSidebar()">☰</span>
+    <div class="header-brand">
+      <img src="{% static 'images/22003685150-removebg-preview.png' %}" alt="Logo" class="header-logo">
+      <span class="header-title">Barangay Dalipuga</span>
+    </div>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-user">
+      <p class="user-name">{{ request.session.official_name }}</p>
+      <p class="user-email">{{ request.session.official_email }}</p>
+    </div>
+
+    <div class="nav-links">
+
+      <a href="{% url 'admin_dashboard' %}" class="nav-link">
+        <span class="sizes">Dashboard</span>
+      </a>
+
+      <a href="{% url 'staff_list' %}" class="nav-link">
+        <span class="sizes">Staff</span>
+      </a>
+
+      <a href="" class="nav-link">
+        <span class="sizes">Resident</span>
+      </a>
+
+      <a href="" class="nav-link">
+        <span class="sizes">Event</span>
+      </a>
+
+      <a href="" class="nav-link">
+        <span class="sizes">Announcement</span>
+      </a>
+
+      <a href="" class="nav-link">
+        <span class="sizes">Reports</span>
+      </a>
+
+    </div>
+
+    <a href="{% url 'logout' %}" class="nav-link logout">
+      <span>Logout</span>
+    </a>
+  </div>
+
+  <!-- Page Content -->
+  <div class="content">
+    {% block content %}{% endblock %}
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle('active');
+      }
+    }
+  </script>
+
+  {% block js %}{% endblock %}
+</body>
+</html>

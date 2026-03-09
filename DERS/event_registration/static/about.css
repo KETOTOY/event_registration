@@ -1,0 +1,90 @@
+.page-banner {
+  position: relative;
+  height: 100px;
+  background-image: url('https://scontent.fmnl9-2.fna.fbcdn.net/v/t39.30808-6/485997704_1067376455435124_8936757910773155797_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=dd6889&_nc_ohc=Tm_gEAzGB10Q7kNvwEP5W6Z&_nc_oc=AdkwTMEJZ3FDMiX1wJlB_9fWH4QuePff2aWmxLp7pIJD6TrhS2TOYClhh9bi0RO-XMM&_nc_zt=23&_nc_ht=scontent.fmnl9-2.fna&_nc_gid=jAsGfAcyknleVtgjO5eQMA&_nc_ss=8&oh=00_AfyqVWKPrQJXMtZ04t3D3wnqB9pS-oIt7ZkElqnoySW7qQ&oe=69B32DDC');
+  background-size: cover;
+  background-position: center top;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid #c9a227;
+}
+.page-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.50);
+}
+.page-banner-title {
+  position: relative;
+  z-index: 1;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.about-section {
+  padding: 48px 20px 60px;
+  background: white;
+}
+.about-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.about-top {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.about-img-main {
+  flex: 0 0 300px;
+  overflow: hidden;
+}
+.about-img-main img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+}
+
+.about-text-box {
+  flex: 1;
+  min-width: 260px;
+  background: #c9a227;
+  color: white;
+  border-radius: 10px;
+  padding: 24px 28px;
+}
+.about-text-box h2 {
+  font-size: 1.05rem;
+  font-weight: bold;
+  margin-bottom: 14px;
+  color: white;
+}
+.about-text-box p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.about-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.gallery-img img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .about-top { flex-direction: column; }
+  .about-img-main { flex: unset; width: 100%; }
+  .about-gallery { grid-template-columns: 1fr; }
+  .page-banner-title { font-size: 1.5rem; }
+}

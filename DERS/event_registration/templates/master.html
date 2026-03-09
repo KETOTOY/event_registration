@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Barangay Dalipuga{% endblock %} - City of Iligan</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  {% block css %}{% endblock %}
+</head>
+<body>
+
+  <div class="top-banner">
+    <span>BARANGAY DALIPUGA - CITY OF ILIGAN</span>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <img src="{% static 'images/22003685150-removebg-preview.png' %}" alt="Barangay Seal" class="nav-logo">
+        <span class="nav-name">Barangay Dalipuga</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="{% url 'main' %}" class="nav-link">Home</a></li>
+        <li><a href="{% url 'about' %}" class="nav-link">About Us</a></li>
+        <li><a href="{% url 'event' %}" class="nav-link">Events</a></li>
+        <li><a href="#" class="nav-link">Announcements</a></li>
+      </ul>
+      <a href="{% url 'resident_login' %}" class="nav-register">Register/Login</a>
+
+      <button class="hamburger" id="hamburger">&#9776;</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="{% url 'main' %}">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Events</a>
+      <a href="#">Announcements</a>
+      <a href="{% url 'resident_login' %}">Register/Login</a>
+    </div>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <img src="{% static 'images/22003685150-removebg-preview.png' %}" alt="Barangay Seal" class="footer-logo">
+      <div class="footer-center">
+        <p class="footer-name">Barangay Dalipuga, Iligan City</p>
+        <p class="footer-contact-label">Contact Us</p>
+        <p>Contact Number: 09XX-XXX-XXXX</p>
+        <p>Email: brgydalipugablgu@yahoo.com</p>
+        <p class="footer-copy">© 2026 Barangay Dalipuga Event Registration System</p>
+      </div>
+      <img src="{% static 'images/images__2_-removebg-preview.png' %}" alt="City of Iligan Seal" class="footer-logo">
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    const links = document.querySelectorAll('.nav-link');
+    links.forEach(link => {
+      if (link.href === window.location.href) {
+        link.classList.add('active');
+      }
+    });
+  </script>
+
+  {% block js %}{% endblock %}
+</body>
+</html>

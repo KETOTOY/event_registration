@@ -1,0 +1,125 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}Events{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'event.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-banner">
+  <div class="page-banner-overlay"></div>
+  <h1 class="page-banner-title">EVENTS</h1>
+</div>
+
+
+<div class="container">
+  <h2>Event Categories</h2>
+
+  <div class="category-bar">
+    <button class="cat-btn">All</button>
+    <button class="cat-btn">Sports</button>
+    <button class="cat-btn">Health</button>
+    <button class="cat-btn">Education</button>
+    <button class="cat-btn">Community</button>
+  </div>
+
+  <h2>Upcoming Events</h2>
+
+  <div class="event-grid">
+
+    {% for event in upcoming_events %}
+    <div class="event-card">
+
+      <h3>{{ event.title }}</h3>
+
+      <p>{{ event.description|truncatewords:15 }}</p>
+
+      <p><strong>Date:</strong> {{ event.event_date }}</p>
+      <p><strong>Time:</strong> {{ event.event_time }}</p>
+
+      <p class="tags">
+        {% if event.is_paid %}
+        <span class="tag paid">Paid</span>
+        {% else %}
+        <span class="tag free">Free</span>
+        {% endif %}
+
+        <span class="tag type">{{ event.event_type }}</span>
+      </p>
+
+      <div class="buttons">
+        <a href="{% url 'event_details' event.event_id %}" class="btn">Details</a>
+        <a href="#" class="btn register">Register</a>
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+
+  <h2>Ongoing Events</h2>
+
+  <div class="event-grid">
+
+    {% for event in ongoing_events %}
+    <div class="event-card">
+
+      <h3>{{ event.title }}</h3>
+
+      <p>{{ event.description|truncatewords:15 }}</p>
+
+      <p><strong>Date:</strong> {{ event.event_date }}</p>
+      <p><strong>Time:</strong> {{ event.event_time }}</p>
+
+      <p class="tags">
+        {% if event.is_paid %}
+        <span class="tag paid">Paid</span>
+        {% else %}
+        <span class="tag free">Free</span>
+        {% endif %}
+
+        <span class="tag type">{{ event.event_type }}</span>
+      </p>
+
+      <div class="buttons">
+        <a href="{% url 'event_details' event.event_id %}" class="btn">Details</a>
+        <a href="#" class="btn register">Register</a>
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+
+  <h2>Ended Events</h2>
+
+  <div class="event-grid">
+
+    {% for event in ended_events %}
+    <div class="event-card ended">
+
+      <h3>{{ event.title }}</h3>
+
+      <p>{{ event.description|truncatewords:15 }}</p>
+
+      <p><strong>Date:</strong> {{ event.event_date }}</p>
+      <p><strong>Time:</strong> {{ event.event_time }}</p>
+
+      <p class="tags">
+        <span class="tag gray">Finished</span>
+      </p>
+
+      <div class="buttons">
+        <a href="{% url 'event_details' event.event_id %}" class="btn">Details</a>
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% endblock %}
